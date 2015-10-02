@@ -5,9 +5,9 @@ This example generates a list of way_ids to feed into to-fix.
 ```
 [out:csv(::id)];
 (
-  way[highway=track][access=forestry](-29.758181934014765,-3.1640625,16.13026201203477,58.359374999999986);
+  way[highway=track][access=forestry](-8.407168163601076,8.4814453125,8.971897294083014,31.113281249999996);
   -
-  way[highway=track][access=forestry]['start_date'](-29.758181934014765,-3.1640625,16.13026201203477,58.359374999999986);
+  way[highway=track][access=forestry]['start_date'](-8.407168163601076,8.4814453125,8.971897294083014,31.113281249999996);
 );
 
 out;
