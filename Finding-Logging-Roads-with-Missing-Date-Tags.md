@@ -13,4 +13,15 @@ This example generates a list of way_ids to feed into to-fix.
 out;
 ```
 
+Searching by country
+```
+[out:csv(::id)];
+{{geocodeArea:Democratic Republic of the Congo}}->.searchArea;
+(
+   way[highway=track][access=forestry](area.searchArea);
+  -
+  way[highway=track][access=forestry]['start_date'](area.searchArea);
 
+);
+out;
+```
