@@ -25,3 +25,16 @@ Searching by country
 );
 out;
 ```
+
+Finding Inaccurate Dates
+```
+[out:csv(::id)];
+{{geocodeArea:Gabon}}->.searchArea;
+(
+   way[highway=track][access=forestry]['start_date'~"^before.*$"](area.searchArea);
+  -
+  way[highway=track][access=forestry]['start_date'~"^before 2000$"](area.searchArea);
+
+);
+out;
+```
