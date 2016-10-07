@@ -49,3 +49,29 @@ Finding "After" start dates that need updating
 );
 out;
 ```
+
+Other tracks
+```
+[out:csv(::id)];
+{{geocodeArea:Republic of Congo}}->.searchArea;
+(
+   way[highway=track](area.searchArea);
+  -
+  way[highway=track][access=forestry](area.searchArea);
+
+);
+out;
+```
+
+Unknown Roads
+```
+[out:csv(::id)];
+{{geocodeArea:Democratic Republic of the Congo}}->.searchArea;
+(
+   way[highway=road](area.searchArea);
+  -
+  way[highway=road]['start_date'](area.searchArea);
+
+);
+out;
+```
