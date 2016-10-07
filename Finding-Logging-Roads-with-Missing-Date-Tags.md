@@ -38,3 +38,14 @@ Finding Inaccurate Dates
 );
 out;
 ```
+
+Finding "After" start dates that need updating
+```
+[out:csv(::id)];
+{{geocodeArea:Democratic Republic of the Congo}}->.searchArea;
+(
+   way[highway=track][access=forestry]['start_date'~"^after.*$"](area.searchArea);
+
+);
+out;
+```
